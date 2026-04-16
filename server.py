@@ -260,8 +260,8 @@ async def google_callback(request: Request, response: Response, db: AsyncSession
     response.delete_cookie(key="session_token", path="/")
 
     # Rediriger vers la page admin
-    frontend_url = "http://localhost:3000/auth/callback"
-    redirect_url = f"{frontend_url}#session_token={session_token}"
+    frontend_url = os.environ.get("FRONTEND_URL", "http://localhost:3000")
+    redirect_url = f"{frontend_url}/auth/callback#session_token={session_token}"
     return RedirectResponse(url=redirect_url, status_code=302)
 
 @api_router.get("/auth/me")
